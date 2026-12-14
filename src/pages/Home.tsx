@@ -97,9 +97,7 @@ export default function Home() {
 
           <div className="relative">
             <div ref={heroImgRef} className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-              <div className="flex aspect-[2/3] w-full items-center justify-center bg-gradient-to-br from-(--color-canvas-alt) to-(--color-line)">
-                <span className="font-display text-[9rem] font-medium italic leading-none text-(--color-accent) sm:text-[12rem]">PF</span>
-              </div>
+              <img src="/img/prachi-hero.jpg" alt="Portrait of Prachi Falke" className="aspect-[2/3] w-full object-cover object-top" loading="eager" />
             </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

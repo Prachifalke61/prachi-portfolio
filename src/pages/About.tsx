@@ -25,9 +25,7 @@ export default function About() {
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[2rem] bg-gradient-to-br from-(--color-canvas-alt) to-(--color-line) shadow-2xl">
-              <span className="font-display text-[10rem] font-medium italic leading-none text-(--color-accent)">PF</span>
-            </div>
+            <img src="/img/prachi-about.jpg" alt="Prachi Falke" className="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-2xl" />
           </Reveal>
         </div>
       </section>
