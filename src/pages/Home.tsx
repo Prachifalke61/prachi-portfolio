@@ -97,7 +97,7 @@ export default function Home() {
 
           <div className="relative">
             <div ref={heroImgRef} className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-              <img src="/img/prachi-hero.jpg" alt="Portrait of Prachi Falke" className="aspect-[2/3] w-full object-cover object-top" loading="eager" />
+              <img src={`${import.meta.env.BASE_URL}img/prachi-hero.jpg`} alt="Portrait of Prachi Falke" className="aspect-[2/3] w-full object-cover object-top" loading="eager" />
             </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

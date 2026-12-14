@@ -25,7 +25,7 @@ export default function About() {
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <img src="/img/prachi-about.jpg" alt="Prachi Falke" className="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-2xl" />
+            <img src={`${import.meta.env.BASE_URL}img/prachi-about.jpg`} alt="Prachi Falke" className="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-2xl" />
           </Reveal>
         </div>
       </section>

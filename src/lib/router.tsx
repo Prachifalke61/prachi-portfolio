@@ -15,6 +15,7 @@ type RouterCtx = {
 };
 
 const Ctx = createContext<RouterCtx | null>(null);
+const usesHashRouting = import.meta.env.BASE_URL !== "/";
 
 function normalize(path: string) {
   if (!path) return "/";
@@ -23,19 +24,30 @@ function normalize(path: string) {
   return noQuery || "/";
 }
 
+function currentPath() {
+  return usesHashRouting
+    ? normalize(window.location.hash.slice(1))
+    : normalize(window.location.pathname);
+}
+
 export function Router({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState(() => normalize(window.location.pathname));
+  const [path, setPath] = useState(currentPath);
 
   useEffect(() => {
-    const onPop = () => setPath(normalize(window.location.pathname));
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    const eventName = usesHashRouting ? "hashchange" : "popstate";
+    const onLocationChange = () => setPath(currentPath());
+    window.addEventListener(eventName, onLocationChange);
+    return () => window.removeEventListener(eventName, onLocationChange);
   }, []);
 
   const navigate = useCallback((to: string) => {
     const target = normalize(to);
-    if (target !== normalize(window.location.pathname)) {
-      window.history.pushState({}, "", target);
+    if (target !== currentPath()) {
+      if (usesHashRouting) {
+        window.location.hash = target;
+      } else {
+        window.history.pushState({}, "", target);
+      }
     }
     setPath(target);
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -60,9 +72,10 @@ type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string };
 
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
+  const href = usesHashRouting ? `${import.meta.env.BASE_URL}#${normalize(to)}` : to;
   return (
     <a
-      href={to}
+      href={href}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
